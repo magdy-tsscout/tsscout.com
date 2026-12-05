@@ -192,7 +192,7 @@ function toggleVisibility(event, id) {
 <!-- SlickNav js file -->
 <script src="{{asset('js/jquery.slicknav.js')}}"></script>
 <!-- Counter js file -->
-<script src="{{asset('js/jque ry.waypoints.min.js')}}"></script>
+<script src="{{asset('js/jquery.waypoints.min.js')}}"></script>
 <script src="{{asset('js/jquery.counterup.min.js')}}"></script>
 <!-- Isotop js file -->
 <script src="{{asset('js/isotope.min.js')}}"></script>
