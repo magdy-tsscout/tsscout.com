@@ -76,17 +76,17 @@
                             </button>
                             <ul class="dropdown-menu dropdown-menu-right dropdown-menu-end">
                                 <li>
-                                    <a class="dropdown-item text-primary" href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url("blog/{$blog->slug}")) }}" target="_blank">
+                                    <a class="dropdown-item text-primary" href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url("blogs/{$blog->slug}")) }}" target="_blank">
                                         <span class="fab fa-facebook me-2"></span> Facebook
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item text-dark" href="https://x.com/intent/tweet?url={{ urlencode(url('blog/'.$blog->slug)) }}&text={{ urlencode($blog->title) }}" target="_blank">
+                                    <a class="dropdown-item text-dark" href="https://x.com/intent/tweet?url={{ urlencode(url('blogs/{$blog->slug}')) }}&text={{ urlencode($blog->title) }}" target="_blank">
                                         <span class="fab fa-twitter me-2"></span> X (Twitter)
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item text-primary" href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(url('blog/'.$blog->slug)) }}" target="_blank">
+                                    <a class="dropdown-item text-primary" href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(url('blogs/{$blog->slug}')) }}" target="_blank">
                                         <span class="fab fa-linkedin-in me-2"></span> LinkedIn
                                     </a>
                                 </li>
