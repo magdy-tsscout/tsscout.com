@@ -86,7 +86,6 @@
 
                         <!-- Blog Image -->
                         <div class="form-group mb-3">
-                            @dd($blog)
                             <label for="media_type" class="form-label">Select Media Type</label>
                             <select class="form-control" id="media_type" name="media_type">
                                 <option value="image" {{ old('media_type', $blog->blog_type) === 'image' ? 'selected' : '' }}>Image (Blog)</option>
