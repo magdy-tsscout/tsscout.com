@@ -409,6 +409,7 @@
 
 @endsection
 
+@isset($page)
 @push('schema')
 
     @php
@@ -502,3 +503,4 @@
     </script>
     @endif
 @endpush
+@endisset
