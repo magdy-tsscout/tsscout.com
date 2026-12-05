@@ -289,40 +289,42 @@
 
 
             <div class="row" style="padding-bottom: 50px;">
-                @foreach ($relatedBlogs as $blog)
-                    <div class="col-lg-4 col-md-6" style="padding-bottom: 20px;">
-                        <!-- Blog Item Start -->
-                        <div class="blog-item wow fadeInUp" data-wow-delay="0.75s">
-                            <!-- Blog Image Start -->
-                            <div class="post-featured-image">
-                                <a href="{{ route('blogs.show', $blog->slug) }}">
-                                    <figure class="image-anime">
-                                        <img src="{{ '/storage/app/public/' . $blog->image }}" alt="{{ $blog->title }}">
-                                    </figure>
-                                </a>
+                @isset($relatedBlogs)
+                    @foreach ($relatedBlogs as $blog)
+                        <div class="col-lg-4 col-md-6" style="padding-bottom: 20px;">
+                            <!-- Blog Item Start -->
+                            <div class="blog-item wow fadeInUp" data-wow-delay="0.75s">
+                                <!-- Blog Image Start -->
+                                <div class="post-featured-image">
+                                    <a href="{{ route('blogs.show', $blog->slug) }}">
+                                        <figure class="image-anime">
+                                            <img src="{{ '/storage/app/public/' . $blog->image }}" alt="{{ $blog->title }}">
+                                        </figure>
+                                    </a>
 
+                                </div>
+                                <!-- Blog Image End -->
+
+                                <!-- Blog Content Start -->
+                                <div class="post-item-body">
+
+                                    <a href="{{ route('blogs.show', $blog->slug) }}" style="color: #1E3F5B">
+                                        {{ $blog->created_at }}</a>
+
+                                    <a href="{{ route('blogs.show', $blog->slug) }}">
+                                        <h2 class="homeBlogParagraph">{{ $blog->title }}</h2>
+                                    </a>
+                                </div>
+                                <!-- Category Label -->
+                                <div class="category-label">
+                                    {{ $blog->category == 'Tiktook' ? 'TikTok Shop' : $blog->category }}
+                                </div>
+                                <!-- Blog Content End -->
                             </div>
-                            <!-- Blog Image End -->
-
-                            <!-- Blog Content Start -->
-                            <div class="post-item-body">
-
-                                <a href="{{ route('blogs.show', $blog->slug) }}" style="color: #1E3F5B">
-                                    {{ $blog->created_at }}</a>
-
-                                <a href="{{ route('blogs.show', $blog->slug) }}">
-                                    <h2 class="homeBlogParagraph">{{ $blog->title }}</h2>
-                                </a>
-                            </div>
-                            <!-- Category Label -->
-                            <div class="category-label">
-                                {{ $blog->category == 'Tiktook' ? 'TikTok Shop' : $blog->category }}
-                            </div>
-                            <!-- Blog Content End -->
+                            <!-- Blog Item End -->
                         </div>
-                        <!-- Blog Item End -->
-                    </div>
-                @endforeach
+                    @endforeach
+                @endisset
             </div>
 
 
