@@ -268,25 +268,27 @@
                 @endif
             </div>
 
-            <!-- related blogs -->
-            <div class="latest-news">
-                <div class="container homeBlogContainer">
-                    <div class="row section-row align-items-center">
-                        <div class="col-12">
-                            <!-- Section Title Start -->
-                            <div class="section-title">
-                                <div class="title-with-lines">
-                                    <span class="line-left"></span>
-                                    <h2 class="text-anime-style-3">Related blogs</h2>
-                                    <span class="line-right"></span>
+            @isset($relatedBlogs)
+
+                <!-- related blogs -->
+                <div class="latest-news">
+                    <div class="container homeBlogContainer">
+                        <div class="row section-row align-items-center">
+                            <div class="col-12">
+                                <!-- Section Title Start -->
+                                <div class="section-title">
+                                    <div class="title-with-lines">
+                                        <span class="line-left"></span>
+                                        <h2 class="text-anime-style-3">Related blogs</h2>
+                                        <span class="line-right"></span>
+                                    </div>
                                 </div>
+                                <!-- Section Title End -->
                             </div>
-                            <!-- Section Title End -->
                         </div>
                     </div>
                 </div>
-            </div>
-
+            @endisset
 
             <div class="row" style="padding-bottom: 50px;">
                 @isset($relatedBlogs)
