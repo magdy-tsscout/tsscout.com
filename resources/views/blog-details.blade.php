@@ -207,6 +207,7 @@
                     like?
                     <img id="like-button" src="{{ asset('images/heart.svg') }}" alt="Likes" style="cursor: pointer;">
 
+                    @isset($display_author_card)
                     @if ($display_author_card)
                         <div class="card">
                             <div class="card-body">
@@ -226,6 +227,7 @@
                             </div>
                         </div>
                     @endif
+                    @endisset
                 </div>
                 @if (count($headings) > 0)
                     <div class="sidebar">
