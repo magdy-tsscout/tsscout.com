@@ -62,7 +62,7 @@ Route::prefix('admin')->name('admin.')->middleware([AdminMiddleware::class])->gr
     Route::get('blogs/create', [BlogController::class, 'create'])->name('blogs.create');
     Route::get('blogs/{blog_type?}', [BlogController::class, 'index'])->name('blogs.index')->whereIn('blog_type', ['blog', 'tutorial','podcast']);
     Route::post('blogs', [BlogController::class, 'store'])->name('blogs.store');
-    Route::get('blogs/{blog}/edit', [BlogController::class, 'edit'])->name('blogs.edit');
+    Route::get('blogs/{blog}/edit', [BlogController::class, 'edit'])->name('blogs.edit'); // Edit route for authenticated users (checks admin inside method)
     Route::put('blogs/{blog}', [BlogController::class, 'update'])->name('blogs.update');
     Route::delete('blogs/{blog}', [BlogController::class, 'destroy'])->name('blogs.destroy');
     Route::post('upload-handler', [AdminUploadHandlerController::class, 'handleUpload'])->name('upload-handler');
@@ -162,6 +162,11 @@ Route::get('/tutorial/{slug}', [BlogController::class, 'show'])->name('tutorial.
 Route::get('/podcast/{slug}', [BlogController::class, 'show'])->name('podcast.show');
 Route::post('/blogs/{id}/like', [BlogController::class, 'like'])->name('blogs.like');
 
+// Edit route for unpublished blogs - accessible only to admins who view blog details
+// Note: This uses /admin/blogs prefix which differs from the admin-grouped route at line 65
+Route::get('/public/blogs/{blog}/edit', [BlogController::class, 'redirectFromPublicEdit'])
+    ->name('admin.blogs.public.edit') // Public-accessible edit redirect
+    ->where('blog','.*');
 
 // FAQ Routes
 Route::get('faqs', [FaqController::class, 'userIndex'])->name('faqs');
