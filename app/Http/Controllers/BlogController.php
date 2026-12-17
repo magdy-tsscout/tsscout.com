@@ -267,6 +267,15 @@ class BlogController extends Controller
        return response()->json(['likes' => $blog->likes]); // Return the updated likes count
      }
 
+    public function redirectFromPublicEdit(Blog $blog)
+    {
+        if (!$this->isAdmin()) {
+            abort(403, 'Access denied.');
+        }
+        
+        return redirect()->route('admin.blogs.index', ['slug' => $blog->slug, 'id' => $blog->id]);
+    }
+
 
 
     public function destroy(Blog $blog)
@@ -388,7 +397,7 @@ class BlogController extends Controller
    {
         // Find the blog by slug
         $blog = Blog::where('slug', $slug);
-        if( !Auth::check() ) {
+        if (!Auth::check() || !Auth::user()->is_admin) {
             $blog->where('published', true);
         }
         $blog= $blog->first();

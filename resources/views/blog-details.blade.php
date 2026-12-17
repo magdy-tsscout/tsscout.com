@@ -170,7 +170,7 @@
         @if (!$blog->published && Auth::check())
             <div class="alert alert-warning text-center" style="margin-right: -15px;margin-left: -15px;" role="alert">
                 This blog is currently in draft mode and not visible to the public.
-                <a href="{{ route('blogs.edit', $blog->id) }}" class="btn btn-sm btn-warning">Edit Blog</a>
+                <a href="{{ route('admin.blogs.public.edit', $blog->id) }}" class="btn btn-sm btn-warning">Edit Blog</a>
             </div>
         @endif
         <div class="container blog-details-container">
