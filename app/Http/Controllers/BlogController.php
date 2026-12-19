@@ -106,7 +106,10 @@ class BlogController extends Controller
             $validatedData['podcast_url'] = $request->input('podcast_url'); // Set the podcast URL
         }
 
-
+         $validatedData['blog_type'] = $validatedData['media_type'] ?? $blog->media_type ?? 'blog';
+        if($validatedData['blog_type'] == 'video') {
+            $validatedData['blog_type'] = 'tutorial';
+        }
         // Create a new blog entry
         $blog=Blog::create($validatedData);
 
