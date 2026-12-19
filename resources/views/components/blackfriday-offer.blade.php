@@ -114,24 +114,24 @@
     }
 </style>
 
-<aside class="bf-offer" id="blackfriday-offer" aria-label="Black Friday offer">
+<aside class="bf-offer" id="blackfriday-offer" aria-label="Limited time offer">
     <div class="bf-offer__inner">
         <span class="bf-offer__label">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 14.3 8l5.6.6-4.2 3.8 1.2 5.5-4.9-2.8-4.9 2.8 1.2-5.5-4.2-3.8L9.7 8 12 2.8Z" fill="currentColor"/></svg>
-            Black Friday
+            Limited time
         </span>
-        <div class="bf-offer__track" aria-label="Black Friday offer is live. Explore our special pricing.">
+        <div class="bf-offer__track" aria-label="Limited time offer is live. Explore our special pricing.">
             <div class="bf-offer__ticker" aria-hidden="true">
-                <span class="bf-offer__message"><span><strong>Black Friday is here</strong> — explore our special offer and find the right Scout plan for your business.</span><span class="bf-offer__spark">✦</span></span>
-                <span class="bf-offer__message"><span><strong>Black Friday is here</strong> — explore our special offer and find the right Scout plan for your business.</span><span class="bf-offer__spark">✦</span></span>
+                <span class="bf-offer__message"><span><strong>Limited time is here</strong> — explore our special offer and find the right Scout plan for your business.</span><span class="bf-offer__spark">✦</span></span>
+                <span class="bf-offer__message"><span><strong>Limited time is here</strong> — explore our special offer and find the right Scout plan for your business.</span><span class="bf-offer__spark">✦</span></span>
             </div>
         </div>
-        <a class="bf-offer__cta" href="https://app.tsscout.com/pricing" aria-label="Explore Black Friday pricing">
+        <a class="bf-offer__cta" href="https://app.tsscout.com/pricing" aria-label="Explore Limited time pricing">
             Explore offer
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
     </div>
-    <button class="bf-offer__close" type="button" aria-label="Dismiss Black Friday offer">
+    <button class="bf-offer__close" type="button" aria-label="Dismiss Limited time offer">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     </button>
 </aside>
