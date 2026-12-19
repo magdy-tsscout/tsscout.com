@@ -234,7 +234,7 @@ class BlogController extends Controller
 
 
             // Update the blog entry with the validated data
-            $validatedData['media_type'] = $validatedData['media_type'] ?? $blog->media_type ?? 'blog';
+            $validatedData['blog_type'] = $validatedData['media_type'] ?? $blog->media_type ?? 'blog';
             // dd($blog->media_type, $validatedData['media_type']);
             $blog->update($validatedData);
 
