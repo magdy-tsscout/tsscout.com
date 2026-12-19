@@ -143,7 +143,16 @@
 <div class="container-fluid mt-3">
     @if( session('success'))
         <div class="alert alert-success" role="alert">
+
+            @php
+                $blog_url= \App\Models\Blog::getFullSlug(request()->filled('id') ? request('id') : null);
+            @endphp
+
+            <a href="{{ $blog_url }}" target="_blank" class="btn btn-sm btn-link ml-0 btn-outline-gray text-dark">
+                <span class="fa fa-external-link-alt"></span>
+            </a>
             {{ session('success') }}
+
             @if( request()->filled('slug') && request()->filled('id') && request()->filled('saved'))
                 @if( request()->filled('draft') && request()->input('draft') == 1)
                     @php $draft=true; @endphp
@@ -151,9 +160,10 @@
                 @else
                     @php $draft=false; @endphp
                 @endif
+
                 <div class=" d-block mt-2 w-100">
 
-                    <a href="{{ route('blogs.show', ['slug' => request('slug'), 'id' => request('id')]) }}" target="_blank" class="btn btn-sm btn-success">
+                    <a href="{{ $blog_url }}" target="_blank" class="btn btn-sm btn-success">
                         <span class="fa fa-eye"></span>
                         View {!! !$draft?'Blog':'<b>Draft</b>' !!}
                     </a>
@@ -167,6 +177,7 @@
                         <span class="fa fa-copy"></span>
                         copy URL
                     </a>
+
 
                     <a href="{{ route('admin.blogs.create') }}" class="btn btn-sm btn-primary float-right">
                         <span class="fa fa-plus"></span>

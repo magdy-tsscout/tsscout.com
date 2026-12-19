@@ -177,7 +177,7 @@ class BlogController extends Controller
         try {
 
             $blog = Blog::findOrFail($id);
-
+            // dump($blog->blog_type);
 
             $validatedData = $request->validate([
                 'title' => 'required|string|max:255',
@@ -234,6 +234,8 @@ class BlogController extends Controller
 
 
             // Update the blog entry with the validated data
+            $validatedData['media_type'] = $validatedData['media_type'] ?? $blog->media_type ?? 'blog';
+            // dd($blog->media_type, $validatedData['media_type']);
             $blog->update($validatedData);
 
             return redirect()->route('admin.blogs.index', ['slug'=>$blog->slug,'id'=>$blog->id, 'saved'=>1, 'draft'=>$validatedData['published'] ? 0 : 1])->with('success', "Blog \"{$blog->title}\" updated successfully.");
@@ -272,7 +274,7 @@ class BlogController extends Controller
         if (!$this->isAdmin()) {
             abort(403, 'Access denied.');
         }
-        
+
         return redirect()->route('admin.blogs.index', ['slug' => $blog->slug, 'id' => $blog->id]);
     }
 
@@ -410,6 +412,11 @@ class BlogController extends Controller
         if( $blog->blog_type == 'tutorial' && request()->route()->getName() !== 'tutorial.show' ) {
             http_response_code(301);
             return redirect(route('tutorial.show', ['slug'=>$slug]), 301);
+            // return redirect(route('tutorial.show', ['slug'=>$slug]), 301);
+        }
+        if( $blog->blog_type == 'podcast' && request()->route()->getName() !== 'podcast.show' ) {
+            http_response_code(301);
+            return redirect(route('podcast.show', ['slug'=>$slug]), 301);
             // return redirect(route('tutorial.show', ['slug'=>$slug]), 301);
         }
 

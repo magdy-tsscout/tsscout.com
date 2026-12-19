@@ -46,6 +46,7 @@ class Blog extends Model
         'published' => true,
     ];
 
+
     // Automatically generate a slug from the title if not provided
     protected static function boot()
     {
@@ -89,8 +90,13 @@ class Blog extends Model
                 }else {
                     $blog->blog_type = 'blog';
                 }
+
             }
         });
+    }
+
+    protected function setBlogType(string $value) {
+        $this->attributes['blog_type'] = $value??$this->media_type??'blog';
     }
 
     protected function getContentAttribute(string $value) {
@@ -330,6 +336,17 @@ class Blog extends Model
 
             return $matches[0];
         }, $content) ?? $content;
+    }
+
+    public static function getFullSlug(int|null $id) : string {
+        $blog = self::find($id);
+        $type = $blog->blog_type ?? 'blog';
+        return match ($type) {
+            'blog' => route('blogs.show', ['slug' => $blog->slug]),
+            'tutorial' => route('tutorial.show', ['slug' => $blog->slug]),
+            'podcast' => route('podcast.show', ['slug' => $blog->slug]),
+            default => '#',
+        };
     }
 
 
