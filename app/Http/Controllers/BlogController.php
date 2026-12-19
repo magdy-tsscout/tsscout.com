@@ -110,6 +110,9 @@ class BlogController extends Controller
         if($validatedData['blog_type'] == 'video') {
             $validatedData['blog_type'] = 'tutorial';
         }
+        if($validatedData['blog_type'] == 'image') {
+                $validatedData['blog_type'] = 'blog';
+            }
         // Create a new blog entry
         dd($validatedData);
         $blog=Blog::create($validatedData);
@@ -242,6 +245,10 @@ class BlogController extends Controller
             if($validatedData['blog_type'] == 'video') {
                 $validatedData['blog_type'] = 'tutorial';
             }
+            if($validatedData['blog_type'] == 'image') {
+                $validatedData['blog_type'] = 'blog';
+            }
+
             $blog->update($validatedData);
 
             return redirect()->route('admin.blogs.index', ['slug'=>$blog->slug,'id'=>$blog->id, 'saved'=>1, 'draft'=>$validatedData['published'] ? 0 : 1])->with('success', "Blog \"{$blog->title}\" updated successfully.");
