@@ -235,7 +235,9 @@ class BlogController extends Controller
 
             // Update the blog entry with the validated data
             $validatedData['blog_type'] = $validatedData['media_type'] ?? $blog->media_type ?? 'blog';
-            // dd($blog->media_type, $validatedData['media_type']);
+            if($validatedData['blog_type'] == 'video') {
+                $validatedData['blog_type'] = 'tutorial';
+            }
             $blog->update($validatedData);
 
             return redirect()->route('admin.blogs.index', ['slug'=>$blog->slug,'id'=>$blog->id, 'saved'=>1, 'draft'=>$validatedData['published'] ? 0 : 1])->with('success', "Blog \"{$blog->title}\" updated successfully.");
