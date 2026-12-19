@@ -335,7 +335,6 @@ class BlogController extends Controller
     $blogs = Blog::whereNotNull('video_url')
                  ->whereNull('image')
                  ->where('blog_type', 'tutorial')
-                 ->orWhere('blog_type', 'video')
                  ->where('published', true)
                  ->where('scheduled_at', '<=', \Carbon\Carbon::now())
                  ->get();
