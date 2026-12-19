@@ -340,6 +340,9 @@ class Blog extends Model
 
     public static function getFullSlug(int|null $id) : string {
         $blog = self::find($id);
+        if(! $blog || empty($blog->slug) ) {
+            return '#';
+        }
         $type = $blog->blog_type ?? 'blog';
         return match ($type) {
             'blog' => route('blogs.show', ['slug' => $blog->slug]),
