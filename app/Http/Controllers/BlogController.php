@@ -111,6 +111,7 @@ class BlogController extends Controller
             $validatedData['blog_type'] = 'tutorial';
         }
         // Create a new blog entry
+        dd($validatedData);
         $blog=Blog::create($validatedData);
 
         return redirect()->route('admin.blogs.index', ['slug'=>$blog->slug,'id'=>$blog->id, 'saved'=>1, 'draft'=>$validatedData['published'] ? 0 : 1])->with('success', "Blog \"{$blog->title}\" created successfully.");
