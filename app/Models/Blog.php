@@ -82,16 +82,16 @@ class Blog extends Model
                 }
             }
 
-            if( empty($blog->blog_type) ) {
-                if( !empty($blog->video_url) ) {
-                    $blog->blog_type = 'tutorial';
-                }else if( !empty($blog->podcast_url) ) {
-                    $blog->blog_type = 'podcast';
-                }else {
-                    $blog->blog_type = 'blog';
-                }
+            // if( empty($blog->blog_type) ) {
+            //     if( !empty($blog->video_url) ) {
+            //         $blog->blog_type = 'tutorial';
+            //     }else if( !empty($blog->podcast_url) ) {
+            //         $blog->blog_type = 'podcast';
+            //     }else {
+            //         $blog->blog_type = 'blog';
+            //     }
 
-            }
+            // }
         });
     }
 
