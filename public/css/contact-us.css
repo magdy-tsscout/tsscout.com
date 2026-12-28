@@ -241,3 +241,128 @@ background: none;
 background-image: none;
 }
 
+
+/* ---------- Contact form ---------- */
+.contact-us {
+    min-height: 0;
+    padding: 40px 0;
+}
+
+.contact-us .contact-form-box {
+    padding: 40px;
+    border: 1px solid #E1E4EB;
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(30, 63, 91, 0.08);
+}
+
+#contactForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E3F5B;
+}
+
+#contactForm .form-control {
+    min-height: 52px;
+    padding: 12px 16px 12px 48px !important;
+    font-size: 16px;
+    color: #0F1A27;
+    background-color: #F7F8FD;
+    border: 1px solid #DDE2EC;
+    border-radius: 10px;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+#contactForm .form-control::placeholder {
+    color: #6B7785;
+    font-weight: 400;
+    text-transform: none;
+}
+
+#contactForm .form-control:hover {
+    border-color: #A9B6C6;
+}
+
+#contactForm .form-control:focus {
+    background-color: #fff;
+    border-color: #1E3F5B;
+    box-shadow: 0 0 0 3px rgba(30, 63, 91, 0.15);
+}
+
+#contactForm .has-error .form-control {
+    border-color: #E65757;
+}
+
+#contactForm textarea.form-control {
+    min-height: 160px;
+    resize: vertical;
+}
+
+#contactForm .icon-wrapper {
+    left: 16px;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+#contactForm .icon-wrapper img {
+    margin-right: 0 !important;
+}
+
+#contactForm .input-group:focus-within .icon-wrapper {
+    opacity: 1;
+}
+
+/* Keep the message icon level with the first line of text */
+#contactForm textarea.form-control,
+#contactForm .input-group:has(textarea) {
+    align-items: flex-start;
+}
+
+#contactForm .input-group:has(textarea) .icon-wrapper {
+    top: 16px;
+    transform: none;
+}
+
+#contactForm .help-block ul {
+    margin-top: 6px;
+    padding-left: 0;
+    list-style: none;
+}
+
+#contactForm .btn-default {
+    min-height: 54px;
+    border-radius: 10px;
+    padding: 15px 45px;
+    border: 1px solid #1E3F5B;
+    text-align: center;
+}
+
+#contactForm .btn-default:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .contact-us {
+        padding: 24px 0;
+    }
+
+    .contact-us .contact-form-box {
+        padding: 24px 18px;
+        border-radius: 16px;
+    }
+}
+
+.contact-us .FAQ a {
+    margin-left: 6px;
+    color: #C2F750;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-us .FAQ a:hover,
+.contact-us .FAQ a:focus-visible {
+    color: #fff;
+}

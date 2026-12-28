@@ -11,7 +11,7 @@
 
 @section('styles')
     <!-- Custom CSS for this view -->
-     <link href="{{asset('css/contact-us.css')}}" rel="stylesheet">
+     <link href="{{ asset('css/contact-us.css') }}?v={{ filemtime(public_path('css/contact-us.css')) }}" rel="stylesheet">
      <style>
         body.modal-open,
         html.modal-open {
@@ -50,7 +50,7 @@
                     <!-- Page Header Box Start -->
                     <div class="page-header-box">
                         <h1 class="text-anime-style-3">Contact Us</h1>
-                        <h3>Reach out and we’ll get in touch with you so soon</h3>
+                        <h3>Reach out and we’ll get back to you soon.</h3>
 
                     </div>
                     <!-- Page Header Box End -->
@@ -70,54 +70,54 @@
                         <form id="contactForm" action="{{ route('contact-us.store') }}" method="POST" data-toggle="validator">
                             @csrf
                             <div class="row">
-                                <!-- First Name -->
-<div class="form-group col-md-12 mb-4 position-relative">
-    <label>Name</label>
-    <div class="input-group">
-        <div class="icon-wrapper">
-            <img src="{{asset('images/name.svg')}}" alt="Name Icon">
-        </div>
-        <input type="text" name="name" class="form-control input-with-icon" id="name" placeholder="Your Name" required>
-    </div>
-    <div class="help-block with-errors"></div>
-</div>
-
-<!-- Email -->
-<div class="form-group col-md-12 mb-4 position-relative">
-    <label>Email</label>
-    <div class="input-group">
-        <div class="icon-wrapper">
-            <img src="{{asset('images/email.svg')}}" alt="Email Icon">
-        </div>
-        <input type="email" name="email" class="form-control input-with-icon" id="email" placeholder="Email@example.com" required>
-    </div>
-    <div class="help-block with-errors"></div>
-</div>
-
-<div class="form-group col-md-12 mb-4 position-relative">
-    <label>subject</label>
-    <div class="input-group">
-        <div class="icon-wrapper">
-            <img src="{{asset('images/subject.svg')}}" alt="Subject Icon">
-        </div>
-        <input type="text" name="subject" class="form-control input-with-icon" id="subject" placeholder="Subject" required>
-    </div>
-    <div class="help-block with-errors"></div>
-</div>
-
-                                <!-- Message -->
-                                <div class="form-group col-md-12 mb-4 position-relative">
-                                    <label>Message</label>
+                                <!-- Name -->
+                                <div class="form-group col-md-6 mb-4">
+                                    <label for="name">Name</label>
                                     <div class="input-group">
                                         <div class="icon-wrapper">
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="icon">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 18.364a1.5 1.5 0 11-2.121-2.121 1.5 1.5 0 012.121 2.121zM18.364 5.121a1.5 1.5 0 10-2.121-2.121 1.5 1.5 0 002.121 2.121zM12 15v.01M12 11a3 3 0 000 6M12 3a9 9 0 11-9 9M12 15v.01M12 3a9 9 0 00-9 9M15 12a3 3 0 00-6 0" />
-                                            </svg>
+                                            <img src="{{ asset('images/name.svg') }}" alt="">
                                         </div>
-                                        <textarea name="message" class="form-control pl-5" id="message" rows="7" placeholder="Write your message here..." required></textarea>
+                                        <input type="text" name="name" class="form-control input-with-icon" id="name" placeholder="Your Name" autocomplete="name" maxlength="255" required>
                                     </div>
                                     <div class="help-block with-errors"></div>
                                 </div>
+
+                                <!-- Email -->
+                                <div class="form-group col-md-6 mb-4">
+                                    <label for="email">Email</label>
+                                    <div class="input-group">
+                                        <div class="icon-wrapper">
+                                            <img src="{{ asset('images/email.svg') }}" alt="">
+                                        </div>
+                                        <input type="email" name="email" class="form-control input-with-icon" id="email" placeholder="email@example.com" autocomplete="email" maxlength="255" required>
+                                    </div>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+
+                                <!-- Subject -->
+                                <div class="form-group col-md-12 mb-4">
+                                    <label for="subject">Subject</label>
+                                    <div class="input-group">
+                                        <div class="icon-wrapper">
+                                            <img src="{{ asset('images/subject.svg') }}" alt="">
+                                        </div>
+                                        <input type="text" name="subject" class="form-control input-with-icon" id="subject" placeholder="How can we help?" maxlength="255" required>
+                                    </div>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+
+                                <!-- Message -->
+                                <div class="form-group col-md-12 mb-4">
+                                    <label for="message">Message</label>
+                                    <div class="input-group">
+                                        <div class="icon-wrapper">
+                                            <img src="{{ asset('images/message.svg') }}" alt="">
+                                        </div>
+                                        <textarea name="message" class="form-control input-with-icon" id="message" rows="6" placeholder="Write your message here..." required></textarea>
+                                    </div>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+
                                 <!-- Submit Button -->
                                 <div class="col-md-12">
                                     <button type="submit" class="btn-default">Send a Message</button>
@@ -131,7 +131,7 @@
 
                 </div>
                  <div class="col-md-12 FAQ mt-4">
-    <img src="{{asset('images/questionMark.svg')}}" alt="FAQ Icon"> Find answers to some of the most common questions? <span style="color: #C2F750"> FAQ</span>
+    <img src="{{asset('images/questionMark.svg')}}" alt=""> Have a question? Check our <a href="{{ route('faqs') }}">FAQ</a>
 </div>
 </div>
 </div>

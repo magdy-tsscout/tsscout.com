@@ -19,4 +19,6 @@ Route::post('header', function(Request $request) {
     return view('header')->render();
 });
 
-Route::post('contact-us', [ContactsController::class, 'store'])->name('api.contact-us.store');
+Route::post('contact-us', [ContactsController::class, 'store'])
+    ->middleware('throttle:contact-us')
+    ->name('api.contact-us.store');
