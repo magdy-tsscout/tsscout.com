@@ -118,6 +118,7 @@
                                     <div class="help-block with-errors" aria-live="polite"></div>
                                 </div>
 
+                                @include('partials.spam-protection')
                                 <!-- Submit Button -->
                                 <div class="col-md-12">
                                     <button type="submit" class="btn-default">Send a Message</button>
@@ -264,6 +265,14 @@
                     return;
                 }
 
+                const formData = new FormData(form);
+                const turnstileWidget = form.querySelector('.cf-turnstile');
+                const turnstileToken = formData.get('cf-turnstile-response') || '';
+                if (turnstileWidget && !turnstileToken) {
+                    notify('error', 'Please wait for the security check to finish, then try again.');
+                    return;
+                }
+
                 if (submitButton) {
                     submitButton.disabled = true;
                     submitButton.textContent = 'Sending...';
@@ -273,7 +282,9 @@
                     name: (document.getElementById('name')?.value || '').trim(),
                     subject: (document.getElementById('subject')?.value || '').trim(),
                     email: (document.getElementById('email')?.value || '').trim(),
-                    message: (document.getElementById('message')?.value || '').trim()
+                    message: (document.getElementById('message')?.value || '').trim(),
+                    website_url: formData.get('website_url') || '',
+                    'cf-turnstile-response': turnstileToken
                 };
 
                 try {
@@ -305,6 +316,10 @@
                 } catch (error) {
                     notify('error', 'Network error. Please try again.');
                 } finally {
+                    // Each token works once, so get a new one for the next message
+                    if (turnstileWidget) {
+                        window.turnstile?.reset(turnstileWidget);
+                    }
                     if (submitButton) {
                         submitButton.disabled = false;
                         submitButton.textContent = 'Send a Message';

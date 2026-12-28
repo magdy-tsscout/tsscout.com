@@ -356,6 +356,7 @@
                                     </div>
                                     <div class="help-block with-errors"></div>
                                 </div>
+                                @include('partials.spam-protection')
                                 <!-- Submit Button -->
                                 <div class="col-md-12">
                                     <button type="submit" class="btn-default">Send a Message</button>
@@ -464,6 +465,14 @@ paypalBtn.addEventListener('click', function() {
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
 
+            const formData = new FormData(form);
+            const turnstileWidget = form.querySelector('.cf-turnstile');
+            const turnstileToken = formData.get('cf-turnstile-response') || '';
+            if (turnstileWidget && !turnstileToken) {
+                alert('Please wait for the security check to finish, then try again.');
+                return;
+            }
+
             const submitButton = form.querySelector('button[type="submit"]');
             if (submitButton) {
                 submitButton.disabled = true;
@@ -474,7 +483,9 @@ paypalBtn.addEventListener('click', function() {
                 name: 'Profile User',
                 subject: 'Profile Support Request',
                 email: (document.getElementById('support_email')?.value || '').trim(),
-                message: (document.getElementById('support_message')?.value || '').trim()
+                message: (document.getElementById('support_message')?.value || '').trim(),
+                website_url: formData.get('website_url') || '',
+                'cf-turnstile-response': turnstileToken
             };
 
             try {
@@ -506,6 +517,10 @@ paypalBtn.addEventListener('click', function() {
             } catch (error) {
                 alert('Network error. Please try again.');
             } finally {
+                // Each token works once, so get a new one for the next message
+                if (turnstileWidget) {
+                    window.turnstile?.reset(turnstileWidget);
+                }
                 if (submitButton) {
                     submitButton.disabled = false;
                     submitButton.textContent = 'Send a Message';
