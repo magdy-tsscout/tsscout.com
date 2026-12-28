@@ -77,9 +77,9 @@
                                         <div class="icon-wrapper">
                                             <img src="{{ asset('images/name.svg') }}" alt="">
                                         </div>
-                                        <input type="text" name="name" class="form-control input-with-icon" id="name" placeholder="Your Name" autocomplete="name" maxlength="255" required>
+                                        <input type="text" name="name" class="form-control input-with-icon" id="name" data-required-error="Please enter your name." placeholder="Your Name" autocomplete="name" maxlength="255" required>
                                     </div>
-                                    <div class="help-block with-errors"></div>
+                                    <div class="help-block with-errors" aria-live="polite"></div>
                                 </div>
 
                                 <!-- Email -->
@@ -89,9 +89,9 @@
                                         <div class="icon-wrapper">
                                             <img src="{{ asset('images/email.svg') }}" alt="">
                                         </div>
-                                        <input type="email" name="email" class="form-control input-with-icon" id="email" placeholder="email@example.com" autocomplete="email" maxlength="255" required>
+                                        <input type="email" name="email" class="form-control input-with-icon" id="email" data-required-error="Please enter your email address." data-type-error="Please enter a valid email, like name@example.com." placeholder="email@example.com" autocomplete="email" maxlength="255" required>
                                     </div>
-                                    <div class="help-block with-errors"></div>
+                                    <div class="help-block with-errors" aria-live="polite"></div>
                                 </div>
 
                                 <!-- Subject -->
@@ -101,9 +101,9 @@
                                         <div class="icon-wrapper">
                                             <img src="{{ asset('images/subject.svg') }}" alt="">
                                         </div>
-                                        <input type="text" name="subject" class="form-control input-with-icon" id="subject" placeholder="How can we help?" maxlength="255" required>
+                                        <input type="text" name="subject" class="form-control input-with-icon" id="subject" data-required-error="Please add a subject." placeholder="How can we help?" maxlength="255" required>
                                     </div>
-                                    <div class="help-block with-errors"></div>
+                                    <div class="help-block with-errors" aria-live="polite"></div>
                                 </div>
 
                                 <!-- Message -->
@@ -113,9 +113,9 @@
                                         <div class="icon-wrapper">
                                             <img src="{{ asset('images/message.svg') }}" alt="">
                                         </div>
-                                        <textarea name="message" class="form-control input-with-icon" id="message" rows="6" placeholder="Write your message here..." required></textarea>
+                                        <textarea name="message" class="form-control input-with-icon" id="message" rows="6" data-required-error="Please write your message." placeholder="Write your message here..." required></textarea>
                                     </div>
-                                    <div class="help-block with-errors"></div>
+                                    <div class="help-block with-errors" aria-live="polite"></div>
                                 </div>
 
                                 <!-- Submit Button -->
@@ -252,6 +252,17 @@
 
             form.addEventListener('submit', async function (event) {
                 event.preventDefault();
+
+                // Treat whitespace-only values as empty
+                form.querySelectorAll('.form-control').forEach(function (field) {
+                    field.value = field.value.trim();
+                });
+
+                // The validator plugin shows the messages; don't send an incomplete form
+                if (!form.checkValidity()) {
+                    form.querySelector('.form-control:invalid')?.focus();
+                    return;
+                }
 
                 if (submitButton) {
                     submitButton.disabled = true;
