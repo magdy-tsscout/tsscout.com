@@ -18,26 +18,6 @@
             overflow: hidden !important;
             height: 100%;
         }
-
-        #contactStatusModal {
-            overflow: hidden !important;
-        }
-
-        #contactStatusModal .modal-dialog {
-            margin: 1rem auto;
-            max-width: 500px;
-            min-height: calc(100vh - 2rem);
-        }
-
-        #contactStatusModal .modal-content {
-            max-height: calc(100vh - 2rem);
-            overflow: hidden;
-        }
-
-        #contactStatusModal .modal-body {
-            overflow: hidden;
-            word-break: break-word;
-        }
      </style>
 @endsection
 
@@ -152,17 +132,16 @@
 
 </div>
 
-<div class="modal fade" id="contactStatusModal" tabindex="-1" aria-labelledby="contactStatusModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+<div class="modal fade" id="contactStatusModal" tabindex="-1" aria-labelledby="contactStatusModalLabel" aria-describedby="contactStatusModalBody" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="contactStatusModalLabel">Notification</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="status-icon" aria-hidden="true">
+                <svg class="status-icon-success" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                <svg class="status-icon-error" viewBox="0 0 24 24"><path d="M12 6v7.5M12 17.5v.1"/></svg>
             </div>
-            <div class="modal-body" id="contactStatusModalBody"></div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
-            </div>
+            <h2 class="status-title" id="contactStatusModalLabel"></h2>
+            <p class="status-text" id="contactStatusModalBody"></p>
+            <button type="button" class="status-button" data-bs-dismiss="modal"></button>
         </div>
     </div>
 </div>
@@ -237,18 +216,25 @@
                 modalElement.addEventListener('hidden.bs.modal', unlockViewport);
             }
 
-            const notify = function (icon, message) {
+            const notify = function (type, title, message) {
                 if (modalInstance && modalBody && modalTitle) {
-                    modalTitle.textContent = icon === 'success' ? 'Success' : 'Error';
+                    const success = type === 'success';
+                    modalElement.classList.toggle('is-success', success);
+                    modalElement.classList.toggle('is-error', !success);
+                    modalTitle.textContent = title;
                     modalBody.textContent = message;
-                    modalBody.className = icon === 'success'
-                        ? 'modal-body text-success'
-                        : 'modal-body text-danger';
+                    modalElement.querySelector('.status-button').textContent = success ? 'Done' : 'Back to form';
                     modalInstance.show();
                     return;
                 }
 
-                window.alert(message);
+                window.alert(title + '\n\n' + message);
+            };
+
+            const setFieldsDisabled = function (disabled) {
+                form.querySelectorAll('.form-control').forEach(function (field) {
+                    field.disabled = disabled;
+                });
             };
 
             form.addEventListener('submit', async function (event) {
@@ -269,7 +255,7 @@
                 const turnstileWidget = form.querySelector('.cf-turnstile');
                 const turnstileToken = formData.get('cf-turnstile-response') || '';
                 if (turnstileWidget && !turnstileToken) {
-                    notify('error', 'Please wait for the security check to finish, then try again.');
+                    notify('error', 'One more step', 'Please wait for the security check above the button to finish, then send your message again.');
                     return;
                 }
 
@@ -287,6 +273,8 @@
                     'cf-turnstile-response': turnstileToken
                 };
 
+                setFieldsDisabled(true);
+
                 try {
                     const response = await fetch('{{ route('api.contact-us.store') }}', {
                         method: 'POST',
@@ -298,24 +286,29 @@
                         body: JSON.stringify(payload)
                     });
 
-                    const data = await response.json();
+                    const data = await response.json().catch(() => ({}));
                     if (!response.ok) {
-                        if (response.status === 422 && data.errors) {
-                            const firstError = Object.values(data.errors)[0];
-                            const message = Array.isArray(firstError) ? firstError[0] : 'Validation failed.';
-                            notify('error', message);
+                        if (response.status === 422) {
+                            const firstError = Object.values(data.errors || {})[0];
+                            const message = Array.isArray(firstError) ? firstError[0] : firstError;
+                            notify('error', 'Please check your message', message || data.message || 'Some details need fixing before we can send it.');
+                        } else if (response.status === 429) {
+                            const seconds = parseInt(response.headers.get('Retry-After'), 10) || 60;
+                            notify('error', 'Please wait a moment', `You can send one message per minute. Try again in ${seconds} second${seconds === 1 ? '' : 's'}. Your message is still in the form.`);
                         } else {
-                            notify('error', data.message || 'Unable to submit the form right now.');
+                            notify('error', 'Message not sent', 'Something went wrong on our side. Your message is still in the form, so please try again in a few minutes.');
                         }
 
                         return;
                     }
 
-                    notify('success', data.message || 'Contact form submitted successfully.');
+                    notify('success', 'Message sent!', `Thanks for contacting us. We’ll reply to ${payload.email} soon.`);
                     form.reset();
                 } catch (error) {
-                    notify('error', 'Network error. Please try again.');
+                    notify('error', 'Connection problem', 'We couldn’t reach the server. Check your internet connection and try again. Your message is still in the form.');
                 } finally {
+                    setFieldsDisabled(false);
+
                     // Each token works once, so get a new one for the next message
                     if (turnstileWidget) {
                         window.turnstile?.reset(turnstileWidget);
